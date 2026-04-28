@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered Resume Generator — Build a professional, ATS-optimized resume in minutes with intelligent text enhancement.">
+    <title>ResumeAI — Intelligent Resume Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     GLOBAL NAVIGATION
+     ═══════════════════════════════════════════════════════════════ -->
+<nav class="main-nav hidden" id="global-nav">
+    <a href="#" class="nav-brand" id="nav-logo">
+        <i class="fas fa-wand-magic-sparkles"></i> ResumeAI
+    </a>
+    <div class="nav-links">
+        <a href="#" class="nav-link active" id="nav-create"><i class="fas fa-pen"></i> <span>Create</span></a>
+        <a href="#" class="nav-link" id="nav-template"><i class="fas fa-palette"></i> <span>Template</span></a>
+        <a href="#" class="nav-link" id="nav-preview"><i class="fas fa-eye"></i> <span>Preview</span></a>
+        <a href="#" class="nav-link nav-export" id="nav-export"><i class="fas fa-download"></i> <span>Export</span></a>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     LANDING HERO
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="landing">
+    <div class="landing-content">
+        <div class="landing-badge"><i class="fas fa-circle"></i> AI-Powered Resume Builder</div>
+        <h1>Build Your <span>Perfect Resume</span> in Minutes</h1>
+        <p>Simply enter your details in plain language. Our AI transforms them into a polished, ATS-optimized professional resume instantly.</p>
+        <button class="btn-cta" id="cta-start"><i class="fas fa-rocket"></i> Get Started Free</button>
+        <div class="landing-features">
+            <div class="landing-feature"><i class="fas fa-check"></i> AI-Enhanced Writing</div>
+            <div class="landing-feature"><i class="fas fa-check"></i> 3 Pro Templates</div>
+            <div class="landing-feature"><i class="fas fa-check"></i> PDF & DOCX Export</div>
+            <div class="landing-feature"><i class="fas fa-check"></i> ATS Optimized</div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MAIN APP — MULTI-STEP FORM
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="app-main" class="hidden">
+    <div class="app-header">
+        <h2><i class="fas fa-wand-magic-sparkles" style="background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent"></i> ResumeAI Builder</h2>
+        <p>Fill in your details — our AI will enhance everything automatically</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-step active"><span class="step-num">1</span><span class="step-label">Personal</span></div>
+        <div class="progress-step"><span class="step-num">2</span><span class="step-label">Education</span></div>
+        <div class="progress-step"><span class="step-num">3</span><span class="step-label">Skills</span></div>
+        <div class="progress-step"><span class="step-num">4</span><span class="step-label">Experience</span></div>
+        <div class="progress-step"><span class="step-num">5</span><span class="step-label">Projects</span></div>
+        <div class="progress-step"><span class="step-num">6</span><span class="step-label">Final</span></div>
+    </div>
+
+    <!-- STEP 1: Personal Info -->
+    <div class="form-step active">
+        <div class="step-card">
+            <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+            <p class="step-desc">Your basic contact details for the resume header.</p>
+            <div class="form-group"><label>Full Name</label><input type="text" name="fullname" placeholder="e.g. John Doe"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Email Address</label><input type="email" name="email" placeholder="e.g. john@example.com"></div>
+                <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" placeholder="e.g. +1 (555) 123-4567"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Location</label><input type="text" name="location" placeholder="e.g. San Francisco, CA"></div>
+                <div class="form-group"><label>LinkedIn (optional)</label><input type="text" name="linkedin" placeholder="e.g. linkedin.com/in/johndoe"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>GitHub (optional)</label><input type="text" name="github" placeholder="e.g. github.com/johndoe"></div>
+                <div class="form-group"><label>Portfolio (optional)</label><input type="text" name="portfolio" placeholder="e.g. johndoe.dev"></div>
+            </div>
+            <div class="form-group"><label>Career Objective / Summary</label><textarea name="objective" rows="4" placeholder="Describe yourself and your career goals in plain language. Our AI will transform this into a professional summary.&#10;&#10;e.g. I'm a software engineer with 3 years of experience. I'm good at building web apps and working with teams. Looking for a senior role."></textarea></div>
+        </div>
+    </div>
+
+    <!-- STEP 2: Education -->
+    <div class="form-step">
+        <div class="step-card">
+            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+            <p class="step-desc">Add your educational background. Start with the most recent.</p>
+            <div id="education-entries">
+                <div class="dynamic-entry" data-index="0">
+                    <div class="entry-header"><h4>Education #1</h4></div>
+                    <div class="form-row"><div class="form-group"><label>Degree / Program</label><input type="text" name="edu_degree_0" placeholder="e.g. Bachelor of Science in Computer Science"></div>
+                    <div class="form-group"><label>School / University</label><input type="text" name="edu_school_0" placeholder="e.g. Massachusetts Institute of Technology"></div></div>
+                    <div class="form-row three-col"><div class="form-group"><label>Start Date</label><input type="text" name="edu_start_0" placeholder="e.g. Aug 2019"></div>
+                    <div class="form-group"><label>End Date</label><input type="text" name="edu_end_0" placeholder="e.g. May 2023"></div>
+                    <div class="form-group"><label>GPA (optional)</label><input type="text" name="edu_gpa_0" placeholder="e.g. 3.8/4.0"></div></div>
+                    <div class="form-group"><label>Highlights / Coursework (optional)</label><textarea name="edu_desc_0" rows="2" placeholder="e.g. Dean's List, relevant courses, thesis title..."></textarea></div>
+                </div>
+            </div>
+            <button type="button" class="btn-add" id="add-education"><i class="fas fa-plus"></i> Add Another Education</button>
+        </div>
+    </div>
+
+    <!-- STEP 3: Skills -->
+    <div class="form-step">
+        <div class="step-card">
+            <h3><i class="fas fa-cogs"></i> Skills</h3>
+            <p class="step-desc">List your skills — our AI will automatically categorize them.</p>
+            <div class="form-group"><label>All Skills (separated by commas)</label><textarea name="skills" rows="5" placeholder="List all your skills separated by commas. Mix technical and soft skills freely — we'll organize them.&#10;&#10;e.g. JavaScript, React, Node.js, Python, SQL, Git, Docker, AWS, problem solving, leadership, communication, Figma, project management"></textarea></div>
+        </div>
+    </div>
+
+    <!-- STEP 4: Work Experience -->
+    <div class="form-step">
+        <div class="step-card">
+            <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+            <p class="step-desc">Describe your work in plain language — our AI will make it shine.</p>
+            <div id="experience-entries">
+                <div class="dynamic-entry" data-index="0">
+                    <div class="entry-header"><h4>Experience #1</h4></div>
+                    <div class="form-row"><div class="form-group"><label>Job Title</label><input type="text" name="exp_title_0" placeholder="e.g. Software Engineer"></div>
+                    <div class="form-group"><label>Company</label><input type="text" name="exp_company_0" placeholder="e.g. Google"></div></div>
+                    <div class="form-row three-col"><div class="form-group"><label>Start Date</label><input type="text" name="exp_start_0" placeholder="e.g. Jan 2022"></div>
+                    <div class="form-group"><label>End Date</label><input type="text" name="exp_end_0" placeholder="e.g. Present"></div>
+                    <div class="form-group"><label>Location</label><input type="text" name="exp_location_0" placeholder="e.g. Mountain View, CA"></div></div>
+                    <div class="form-group"><label>Responsibilities & Achievements</label><textarea name="exp_desc_0" rows="5" placeholder="Write in plain language. Separate bullet points with new lines or semicolons.&#10;&#10;e.g. I built REST APIs that handled 10k requests per second&#10;Worked with the team to improve website performance by 40%&#10;Taught 5 new interns how to use our codebase"></textarea></div>
+                </div>
+            </div>
+            <button type="button" class="btn-add" id="add-experience"><i class="fas fa-plus"></i> Add Another Experience</button>
+        </div>
+    </div>
+
+    <!-- STEP 5: Projects -->
+    <div class="form-step">
+        <div class="step-card">
+            <h3><i class="fas fa-project-diagram"></i> Projects</h3>
+            <p class="step-desc">Showcase your personal or academic projects.</p>
+            <div id="project-entries">
+                <div class="dynamic-entry" data-index="0">
+                    <div class="entry-header"><h4>Project #1</h4></div>
+                    <div class="form-row"><div class="form-group"><label>Project Name</label><input type="text" name="proj_name_0" placeholder="e.g. E-Commerce Platform"></div>
+                    <div class="form-group"><label>Technologies Used</label><input type="text" name="proj_tech_0" placeholder="e.g. React, Node.js, MongoDB"></div></div>
+                    <div class="form-group"><label>Description</label><textarea name="proj_desc_0" rows="3" placeholder="Describe what the project does and your role...&#10;&#10;e.g. Built a full-stack e-commerce app with user auth, shopping cart, and payment integration using Stripe"></textarea></div>
+                    <div class="form-group"><label>Project Link (optional)</label><input type="text" name="proj_link_0" placeholder="e.g. https://github.com/you/project"></div>
+                </div>
+            </div>
+            <button type="button" class="btn-add" id="add-project"><i class="fas fa-plus"></i> Add Another Project</button>
+        </div>
+    </div>
+
+    <!-- STEP 6: Certifications, Achievements & Template -->
+    <div class="form-step">
+        <div class="step-card">
+            <h3><i class="fas fa-award"></i> Certifications & Achievements</h3>
+            <p class="step-desc">Add any certifications and notable achievements.</p>
+            <div class="form-group"><label>Certifications</label><textarea name="certifications" rows="3" placeholder="List certifications, one per line.&#10;e.g. AWS Solutions Architect – Associate&#10;Google Professional Cloud Developer"></textarea></div>
+            <div class="form-group"><label>Achievements</label><textarea name="achievements" rows="3" placeholder="List achievements, one per line.&#10;e.g. Won first place in university hackathon 2023&#10;Published research paper in IEEE conference"></textarea></div>
+            
+            <h3 style="margin-top:2rem"><i class="fas fa-palette"></i> Choose Template</h3>
+            <p class="step-desc">Select a resume design style.</p>
+            <div class="template-grid">
+                <div class="template-card selected" data-template="modern">
+                    <div class="template-icon"><i class="fas fa-columns"></i></div>
+                    <h4>Modern</h4>
+                    <p>Two-column with accent colors</p>
+                </div>
+                <div class="template-card" data-template="classic">
+                    <div class="template-icon"><i class="fas fa-file-alt"></i></div>
+                    <h4>Classic</h4>
+                    <p>Traditional formal layout</p>
+                </div>
+                <div class="template-card" data-template="creative">
+                    <div class="template-icon"><i class="fas fa-palette"></i></div>
+                    <h4>Creative</h4>
+                    <p>Bold with timeline & icons</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button class="btn-nav" id="btn-prev" style="display:none"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="btn-nav" id="btn-next">Next <i class="fas fa-arrow-right"></i></button>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PREVIEW & EXPORT SECTION
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="preview-section" class="hidden">
+    <div class="preview-toolbar">
+        <h2><i class="fas fa-eye"></i> Resume Preview</h2>
+        <div class="toolbar-actions">
+            <button class="btn-export back" id="btn-back-edit"><i class="fas fa-pen"></i> Edit</button>
+            <button class="btn-export pdf" id="export-pdf"><i class="fas fa-file-pdf"></i> Download PDF</button>
+            <button class="btn-export docx" id="export-docx"><i class="fas fa-file-word"></i> Download DOCX</button>
+        </div>
+    </div>
+    <div class="template-switcher">
+        <button class="tmpl-btn active" data-tmpl="modern">Modern</button>
+        <button class="tmpl-btn" data-tmpl="classic">Classic</button>
+        <button class="tmpl-btn" data-tmpl="creative">Creative</button>
+    </div>
+    <div class="preview-content"></div>
+</section>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.2.3/build/index.umd.min.js"></script>
+<script src="js/ai-engine.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/export.js"></script>
+<script src="js/app.js"></script>
+<script>
+// Template switcher in preview
+document.querySelectorAll('.tmpl-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.tmpl-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tmpl = btn.dataset.tmpl;
+        
+        // Update template cards in the form
+        document.querySelectorAll('.template-card').forEach(c => {
+            c.classList.toggle('selected', c.dataset.template === tmpl);
+        });
+
+        // Re-render
+        const processedData = window._resumeProcessedData;
+        if (processedData && typeof Templates !== 'undefined') {
+            document.querySelector('.preview-content').innerHTML = Templates.render(tmpl, processedData);
+        }
+    });
+});
+</script>
+</body>
+</html>
